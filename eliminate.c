@@ -26,12 +26,15 @@ void eliminate(int n, int k)
   int index = -1;
   int stepper = 0;
 
+  // create array from 0 to n
   for (int i = 0; i < n; i++) {
     arr[i] = i;
     //printf("i = %d, arr[i] = %d\n", i, arr[i]);
   }
 
   for (int count = 0; count < n; count++) {
+
+    // counting to k
     stepper = 0;
     while (stepper < k) {    
       index++;
@@ -40,33 +43,14 @@ void eliminate(int n, int k)
 	stepper++;
       }
     }
-    /*do {
-      index %= n;
-      if (arr[index] == -1) {
-	index += 1;
-	index %= n;
-      }
-    }
-    while ((index >= n) || (arr[index] == -1));*/
+
+    // print the index of the marked element
     printf("%d\n", arr[index]);
+
+    // mark the eliminated element
     arr[index] = -1;
-  }
 
-
-  
-  
-  // counting to k,
-  // mark the eliminated element
-  // print the index of the marked element
-  // repeat until only one element is unmarked
-
-
-
-
-  // print the last one
-
-
-
+  } // repeat until only one element is unmarked
 
   // release the memory of the array
   free (arr);
