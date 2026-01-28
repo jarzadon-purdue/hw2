@@ -18,13 +18,42 @@ void eliminate(int n, int k)
       fprintf(stderr, "malloc fail\n");
       return;
     }
-	
+
   // Note that from here on, you can access elements of the arr with
   // expressions like a[i]
 	
   // initialize all elements
+  int index = -1;
+  int stepper = 0;
+
+  for (int i = 0; i < n; i++) {
+    arr[i] = i;
+    //printf("i = %d, arr[i] = %d\n", i, arr[i]);
+  }
+
+  for (int count = 0; count < n; count++) {
+    stepper = 0;
+    while (stepper < k) {    
+      index++;
+      index %= n;
+      if (arr[index] != -1) {
+	stepper++;
+      }
+    }
+    /*do {
+      index %= n;
+      if (arr[index] == -1) {
+	index += 1;
+	index %= n;
+      }
+    }
+    while ((index >= n) || (arr[index] == -1));*/
+    printf("index = %d, arr[index] = %d\n", index, arr[index]);
+    arr[index] = -1;
+  }
 
 
+  
   
   // counting to k,
   // mark the eliminated element
