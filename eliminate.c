@@ -48,7 +48,7 @@ void eliminate(int n, int k)
       }
     }
     while ((index >= n) || (arr[index] == -1));*/
-    printf("index = %d, arr[index] = %d\n", index, arr[index]);
+    printf("%d\n", arr[index]);
     arr[index] = -1;
   }
 
